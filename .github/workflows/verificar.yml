@@ -15,7 +15,7 @@ jobs:
         run: ./iniciar.ps1 k8s
       - name: Testar backend e frontend
         run: |
-          docker run --rm -e JWT_SECRET="$(openssl rand -hex 32)" nls-shop:b2 npm test
+          docker run --rm -e NODE_ENV=test -e JWT_SECRET="$(openssl rand -hex 32)" nls-shop:b2 npm test
           node --test frontend/tests/*.test.js
       - name: Capturar cluster, deployment e dashboard
         run: |

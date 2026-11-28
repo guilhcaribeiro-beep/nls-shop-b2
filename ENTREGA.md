@@ -4,7 +4,7 @@ Marketplace de ativos digitais com frontend, API Express e SQLite. A imagem `nls
 
 ## Executar com Docker Compose
 
-Na raiz do repositório, com Docker em modo Linux e PowerShell, execute `./iniciar.ps1 compose`. A loja abre em http://localhost:3847, o Grafana em http://localhost:3000 e o Prometheus em http://localhost:9090. O script gera as credenciais em `.env` na primeira execução. Para o Grafana, use o usuário `admin` e o valor de `GRAFANA_PASSWORD`. As contas de demonstração da loja estão no README. O ambiente acadêmico usa pagamentos simulados e dados de exemplo.
+Na raiz do repositório, com Docker em modo Linux e PowerShell, execute `./iniciar.ps1 compose`. A loja abre em http://localhost:3847, o Grafana em http://localhost:3000 e o Prometheus em http://localhost:9090. O script gera as credenciais em `.env` na primeira execução. Para o Grafana, use o usuário `admin` e o valor de `GRAFANA_PASSWORD`. A loja em modo de produção começa com o banco vazio. Cadastre um usuário pela interface. As contas de exemplo do README são usadas no modo de desenvolvimento e nos testes. Os pagamentos da loja são simulados.
 
 ## Executar com Kubernetes
 
