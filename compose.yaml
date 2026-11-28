@@ -1,0 +1,72 @@
+{
+  "name": "nls-b2",
+  "services": {
+    "shop": {
+      "build": ".",
+      "environment": {
+        "JWT_SECRET": "${JWT_SECRET:?Execute o script de inicializacao}"
+      },
+      "ports": [
+        "127.0.0.1:3847:3847"
+      ],
+      "volumes": [
+        "shop-data:/shop/backend/data"
+      ],
+      "image": "nls-shop:b2",
+      "restart": "unless-stopped"
+    },
+    "avisos": {
+      "command": [
+        "node",
+        "avisos.js"
+      ],
+      "image": "nls-shop:b2",
+      "restart": "unless-stopped"
+    },
+    "prometheus": {
+      "ports": [
+        "127.0.0.1:9090:9090"
+      ],
+      "volumes": [
+        "./infra/prom-compose.yml:/etc/prometheus/prometheus.yml:ro",
+        "prom-data:/prometheus"
+      ],
+      "image": "prom/prometheus:v3.5.0",
+      "restart": "unless-stopped"
+    },
+    "grafana": {
+      "ports": [
+        "127.0.0.1:3000:3000"
+      ],
+      "environment": {
+        "GF_SECURITY_ADMIN_PASSWORD": "${GRAFANA_PASSWORD:?Execute o script de inicializacao}"
+      },
+      "volumes": [
+        "./infra/datasource.yml:/etc/grafana/provisioning/datasources/nls.yml:ro",
+        "./infra/provider.yml:/etc/grafana/provisioning/dashboards/nls.yml:ro",
+        "./infra/alerts.yml:/etc/grafana/provisioning/alerting/nls.yml:ro",
+        "./infra/dashboard.json:/var/lib/nls-dashboards/shop.json:ro",
+        "graf-data:/var/lib/grafana"
+      ],
+      "image": "grafana/grafana:11.6.5",
+      "restart": "unless-stopped"
+    },
+    "cadvisor": {
+      "privileged": true,
+      "volumes": [
+        "/:/rootfs:ro",
+        "/var/run:/var/run:ro",
+        "/sys:/sys:ro",
+        "/var/lib/docker:/var/lib/docker:ro",
+        "/dev/disk:/dev/disk:ro"
+      ],
+      "image": "gcr.io/cadvisor/cadvisor:v0.52.1",
+      "restart": "unless-stopped"
+    }
+  },
+  "volumes": {
+    "shop-data": {},
+    "prom-data": {},
+    "graf-data": {}
+  }
+}

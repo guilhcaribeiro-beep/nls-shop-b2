@@ -1,0 +1,43 @@
+{
+  "global": {
+    "scrape_interval": "10s"
+  },
+  "scrape_configs": [
+    {
+      "job_name": "nls-shop",
+      "static_configs": [
+        {
+          "targets": [
+            "shop:3847"
+          ]
+        }
+      ]
+    },
+    {
+      "job_name": "containers",
+      "scheme": "https",
+      "bearer_token_file": "/var/run/secrets/kubernetes.io/serviceaccount/token",
+      "tls_config": {
+        "ca_file": "/var/run/secrets/kubernetes.io/serviceaccount/ca.crt"
+      },
+      "kubernetes_sd_configs": [
+        {
+          "role": "node"
+        }
+      ],
+      "relabel_configs": [
+        {
+          "target_label": "__address__",
+          "replacement": "kubernetes.default.svc:443"
+        },
+        {
+          "source_labels": [
+            "__meta_kubernetes_node_name"
+          ],
+          "target_label": "__metrics_path__",
+          "replacement": "/api/v1/nodes/$1/proxy/metrics/cadvisor"
+        }
+      ]
+    }
+  ]
+}

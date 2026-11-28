@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel admin - NLS Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="icon" href="img/icone.png" type="image/png">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body data-page="admin">
+
+<canvas id="bg"></canvas>
+<div class="page-bg" aria-hidden="true"></div>
+
+<main class="page" id="adminPage">
+    <section class="panel">
+        <div class="section-header">
+            <div>
+                <span class="section-tag gold"><i class="fa-solid fa-scale-balanced"></i> Administração</span>
+                <h1>Painel da plataforma</h1>
+                <p>Acompanhe o movimento da NLS Shop e resolva as disputas entre compradores e vendedores.</p>
+            </div>
+            <button type="button" class="btn btn-ghost" id="refreshAdmin"><i class="fa-solid fa-rotate"></i> Atualizar</button>
+        </div>
+        <div class="overview-grid" id="overviewGrid"></div>
+    </section>
+
+    <section class="panel">
+        <div class="section-header">
+            <div>
+                <span class="section-tag promo"><i class="fa-solid fa-flag"></i> Mediação</span>
+                <h2>Disputas abertas</h2>
+                <p>Leia o motivo e as últimas mensagens do chat antes de decidir. A decisão é final e avisa as duas partes.</p>
+            </div>
+        </div>
+        <div class="dispute-list" id="openDisputes"></div>
+    </section>
+
+    <section class="panel">
+        <div class="section-header">
+            <div>
+                <span class="section-tag"><i class="fa-solid fa-clock-rotate-left"></i> Histórico</span>
+                <h2>Disputas resolvidas</h2>
+            </div>
+        </div>
+        <div class="resolved-list" id="resolvedDisputes"></div>
+    </section>
+</main>
+
+<script src="api.js"></script>
+<script src="bg.js"></script>
+<script src="layout.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

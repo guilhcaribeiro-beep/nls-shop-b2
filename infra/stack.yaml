@@ -1,0 +1,585 @@
+{
+  "apiVersion": "v1",
+  "kind": "Namespace",
+  "metadata": {
+    "name": "nls-b2"
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "ServiceAccount",
+  "metadata": {
+    "name": "prometheus",
+    "namespace": "nls-b2"
+  }
+}
+---
+{
+  "apiVersion": "rbac.authorization.k8s.io/v1",
+  "kind": "ClusterRole",
+  "metadata": {
+    "name": "nls-b2-metrics"
+  },
+  "rules": [
+    {
+      "apiGroups": [
+        ""
+      ],
+      "resources": [
+        "nodes"
+      ],
+      "verbs": [
+        "list",
+        "watch",
+        "get"
+      ]
+    },
+    {
+      "apiGroups": [
+        ""
+      ],
+      "resources": [
+        "nodes/proxy"
+      ],
+      "verbs": [
+        "get"
+      ]
+    }
+  ]
+}
+---
+{
+  "apiVersion": "rbac.authorization.k8s.io/v1",
+  "kind": "ClusterRoleBinding",
+  "metadata": {
+    "name": "nls-b2-metrics"
+  },
+  "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "nls-b2-metrics"
+  },
+  "subjects": [
+    {
+      "kind": "ServiceAccount",
+      "name": "prometheus",
+      "namespace": "nls-b2"
+    }
+  ]
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "PersistentVolumeClaim",
+  "metadata": {
+    "name": "shop-data",
+    "namespace": "nls-b2"
+  },
+  "spec": {
+    "accessModes": [
+      "ReadWriteOnce"
+    ],
+    "resources": {
+      "requests": {
+        "storage": "1Gi"
+      }
+    }
+  }
+}
+---
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "shop",
+    "namespace": "nls-b2"
+  },
+  "spec": {
+    "replicas": 1,
+    "strategy": {
+      "type": "Recreate"
+    },
+    "selector": {
+      "matchLabels": {
+        "app": "shop"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "shop"
+        }
+      },
+      "spec": {
+        "securityContext": {
+          "fsGroup": 1000
+        },
+        "serviceAccountName": "default",
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "name": "shop",
+            "image": "nls-shop:b2",
+            "imagePullPolicy": "IfNotPresent",
+            "ports": [
+              {
+                "containerPort": 3847
+              }
+            ],
+            "volumeMounts": [
+              {
+                "name": "data",
+                "mountPath": "/shop/backend/data"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "20m",
+                "memory": "32Mi"
+              }
+            },
+            "env": [
+              {
+                "name": "JWT_SECRET",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "nls-secrets",
+                    "key": "JWT_SECRET"
+                  }
+                }
+              }
+            ],
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/api/health",
+                "port": 3847
+              },
+              "periodSeconds": 5
+            },
+            "livenessProbe": {
+              "httpGet": {
+                "path": "/api/health",
+                "port": 3847
+              },
+              "initialDelaySeconds": 60,
+              "periodSeconds": 20
+            }
+          }
+        ],
+        "volumes": [
+          {
+            "name": "data",
+            "persistentVolumeClaim": {
+              "claimName": "shop-data"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "Service",
+  "metadata": {
+    "name": "shop",
+    "namespace": "nls-b2"
+  },
+  "spec": {
+    "selector": {
+      "app": "shop"
+    },
+    "ports": [
+      {
+        "port": 3847,
+        "targetPort": 3847
+      }
+    ]
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "PersistentVolumeClaim",
+  "metadata": {
+    "name": "grafana-data",
+    "namespace": "nls-b2"
+  },
+  "spec": {
+    "accessModes": [
+      "ReadWriteOnce"
+    ],
+    "resources": {
+      "requests": {
+        "storage": "1Gi"
+      }
+    }
+  }
+}
+---
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "grafana",
+    "namespace": "nls-b2"
+  },
+  "spec": {
+    "replicas": 1,
+    "strategy": {
+      "type": "Recreate"
+    },
+    "selector": {
+      "matchLabels": {
+        "app": "grafana"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "grafana"
+        }
+      },
+      "spec": {
+        "securityContext": {
+          "fsGroup": 472
+        },
+        "serviceAccountName": "default",
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "name": "grafana",
+            "image": "grafana/grafana:11.6.5",
+            "imagePullPolicy": "IfNotPresent",
+            "ports": [
+              {
+                "containerPort": 3000
+              }
+            ],
+            "volumeMounts": [
+              {
+                "name": "data",
+                "mountPath": "/var/lib/grafana"
+              },
+              {
+                "name": "config",
+                "subPath": "datasource.yml",
+                "mountPath": "/etc/grafana/provisioning/datasources/nls.yml",
+                "readOnly": true
+              },
+              {
+                "name": "config",
+                "subPath": "provider.yml",
+                "mountPath": "/etc/grafana/provisioning/dashboards/nls.yml",
+                "readOnly": true
+              },
+              {
+                "name": "config",
+                "subPath": "alerts.yml",
+                "mountPath": "/etc/grafana/provisioning/alerting/nls.yml",
+                "readOnly": true
+              },
+              {
+                "name": "config",
+                "subPath": "dashboard.json",
+                "mountPath": "/var/lib/nls-dashboards/shop.json",
+                "readOnly": true
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "20m",
+                "memory": "32Mi"
+              }
+            },
+            "env": [
+              {
+                "name": "GF_SECURITY_ADMIN_PASSWORD",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "nls-secrets",
+                    "key": "GRAFANA_PASSWORD"
+                  }
+                }
+              }
+            ],
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/api/health",
+                "port": 3000
+              },
+              "periodSeconds": 5
+            },
+            "livenessProbe": {
+              "httpGet": {
+                "path": "/api/health",
+                "port": 3000
+              },
+              "initialDelaySeconds": 60,
+              "periodSeconds": 20
+            }
+          }
+        ],
+        "volumes": [
+          {
+            "name": "data",
+            "persistentVolumeClaim": {
+              "claimName": "grafana-data"
+            }
+          },
+          {
+            "name": "config",
+            "configMap": {
+              "name": "nls-config"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "Service",
+  "metadata": {
+    "name": "grafana",
+    "namespace": "nls-b2"
+  },
+  "spec": {
+    "selector": {
+      "app": "grafana"
+    },
+    "ports": [
+      {
+        "port": 3000,
+        "targetPort": 3000
+      }
+    ]
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "PersistentVolumeClaim",
+  "metadata": {
+    "name": "prometheus-data",
+    "namespace": "nls-b2"
+  },
+  "spec": {
+    "accessModes": [
+      "ReadWriteOnce"
+    ],
+    "resources": {
+      "requests": {
+        "storage": "1Gi"
+      }
+    }
+  }
+}
+---
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "prometheus",
+    "namespace": "nls-b2"
+  },
+  "spec": {
+    "replicas": 1,
+    "strategy": {
+      "type": "Recreate"
+    },
+    "selector": {
+      "matchLabels": {
+        "app": "prometheus"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "prometheus"
+        }
+      },
+      "spec": {
+        "securityContext": {
+          "fsGroup": 65534
+        },
+        "serviceAccountName": "prometheus",
+        "automountServiceAccountToken": true,
+        "containers": [
+          {
+            "name": "prometheus",
+            "image": "prom/prometheus:v3.5.0",
+            "imagePullPolicy": "IfNotPresent",
+            "ports": [
+              {
+                "containerPort": 9090
+              }
+            ],
+            "volumeMounts": [
+              {
+                "name": "data",
+                "mountPath": "/prometheus"
+              },
+              {
+                "name": "config",
+                "subPath": "prom-k8s.yml",
+                "mountPath": "/etc/prometheus/prometheus.yml",
+                "readOnly": true
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "20m",
+                "memory": "32Mi"
+              }
+            },
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/-/ready",
+                "port": 9090
+              },
+              "periodSeconds": 5
+            },
+            "livenessProbe": {
+              "httpGet": {
+                "path": "/-/ready",
+                "port": 9090
+              },
+              "initialDelaySeconds": 60,
+              "periodSeconds": 20
+            }
+          }
+        ],
+        "volumes": [
+          {
+            "name": "data",
+            "persistentVolumeClaim": {
+              "claimName": "prometheus-data"
+            }
+          },
+          {
+            "name": "config",
+            "configMap": {
+              "name": "nls-config"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "Service",
+  "metadata": {
+    "name": "prometheus",
+    "namespace": "nls-b2"
+  },
+  "spec": {
+    "selector": {
+      "app": "prometheus"
+    },
+    "ports": [
+      {
+        "port": 9090,
+        "targetPort": 9090
+      }
+    ]
+  }
+}
+---
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "avisos",
+    "namespace": "nls-b2"
+  },
+  "spec": {
+    "replicas": 1,
+    "strategy": {
+      "type": "Recreate"
+    },
+    "selector": {
+      "matchLabels": {
+        "app": "avisos"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "avisos"
+        }
+      },
+      "spec": {
+        "securityContext": {
+          "fsGroup": 1000
+        },
+        "serviceAccountName": "default",
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "name": "avisos",
+            "image": "nls-shop:b2",
+            "imagePullPolicy": "IfNotPresent",
+            "ports": [
+              {
+                "containerPort": 8080
+              }
+            ],
+            "volumeMounts": [],
+            "resources": {
+              "requests": {
+                "cpu": "20m",
+                "memory": "32Mi"
+              }
+            },
+            "args": [
+              "node",
+              "avisos.js"
+            ],
+            "readinessProbe": {
+              "tcpSocket": {
+                "port": 8080
+              },
+              "periodSeconds": 5
+            },
+            "livenessProbe": {
+              "tcpSocket": {
+                "port": 8080
+              },
+              "initialDelaySeconds": 60,
+              "periodSeconds": 20
+            }
+          }
+        ],
+        "volumes": []
+      }
+    }
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "Service",
+  "metadata": {
+    "name": "avisos",
+    "namespace": "nls-b2"
+  },
+  "spec": {
+    "selector": {
+      "app": "avisos"
+    },
+    "ports": [
+      {
+        "port": 8080,
+        "targetPort": 8080
+      }
+    ]
+  }
+}

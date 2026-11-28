@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NLS Shop - Contas, moedas e skins de jogos com compra protegida</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="icon" href="img/icone.png" type="image/png">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="home.css">
+</head>
+<body data-page="home">
+
+<canvas id="bg"></canvas>
+<div class="page-bg" aria-hidden="true"></div>
+
+<main class="page">
+    <section class="hero-panel">
+        <div class="hero-copy">
+            <span class="section-tag gold"><i class="fa-solid fa-shield-halved"></i> Seu dinheiro protegido até você confirmar</span>
+            <h1>Compre e venda contas, moedas e skins de jogos sem dor de cabeça.</h1>
+            <p>Escolha o jogo, compare vendedores avaliados e receba no chat do pedido. Se algo der errado, a gente devolve.</p>
+
+            <form class="hero-search" action="busca.html" method="get" role="search">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input type="search" name="q" placeholder="Ex.: Robux, conta Valorant, elo job..." aria-label="Buscar anúncios">
+                <button type="submit" class="btn btn-primary">Buscar</button>
+            </form>
+
+            <div class="hero-popular">
+                <span><i class="fa-solid fa-fire"></i> Mais buscados</span>
+                <div class="pill-group" id="popularGames"></div>
+            </div>
+
+            <div class="hero-benefits">
+                <span><i class="fa-solid fa-lock"></i> Pagamento retido até a entrega</span>
+                <span><i class="fa-solid fa-bolt"></i> Entrega automática 24h</span>
+                <span><i class="fa-solid fa-rotate-left"></i> Reembolso se não entregar</span>
+            </div>
+        </div>
+
+        <aside class="hero-side">
+            <article class="daily-deal" id="dailyDeal">
+                <div class="skeleton" style="height:100%;min-height:280px"></div>
+            </article>
+
+            <div class="hero-stats" id="heroStats">
+                <div class="stat-card"><strong data-stat="products">-</strong><span>anúncios ativos</span></div>
+                <div class="stat-card"><strong data-stat="games">-</strong><span>jogos</span></div>
+                <div class="stat-card"><strong data-stat="price">-</strong><span>menor preço</span></div>
+            </div>
+        </aside>
+    </section>
+
+    <section class="panel">
+        <div class="section-header">
+            <div>
+                <span class="section-tag"><i class="fa-solid fa-gamepad"></i> Jogos</span>
+                <h2>Comece pelo seu jogo</h2>
+            </div>
+            <a class="link-more" href="busca.html">Ver todos os anúncios <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="game-grid" id="gameGrid"></div>
+    </section>
+
+    <section class="panel how-panel">
+        <div class="section-header">
+            <div>
+                <span class="section-tag gold"><i class="fa-solid fa-route"></i> Como funciona</span>
+                <h2>Comprar aqui é simples e seguro</h2>
+            </div>
+            <a class="link-more" href="ajuda.html">Entenda os prazos <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <ol class="steps">
+            <li><i class="fa-solid fa-magnifying-glass"></i><strong>Escolha</strong><span>Compare preço, avaliações e tipo de entrega antes de comprar.</span></li>
+            <li><i class="fa-solid fa-lock"></i><strong>Pague protegido</strong><span>O valor fica retido pela NLS, o vendedor só recebe depois.</span></li>
+            <li><i class="fa-regular fa-comments"></i><strong>Receba no chat</strong><span>A entrega acontece no chat do pedido, com tudo registrado.</span></li>
+            <li><i class="fa-solid fa-circle-check"></i><strong>Confirme e avalie</strong><span>Deu problema? Abra uma disputa e a mediação resolve.</span></li>
+        </ol>
+    </section>
+
+    <section class="panel" id="promoSection">
+        <div class="section-header">
+            <div>
+                <span class="section-tag promo"><i class="fa-solid fa-tag"></i> Promoções</span>
+                <h2>Descontos por tempo limitado</h2>
+            </div>
+            <a class="link-more" href="busca.html?sort=price_asc">Ver ofertas <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="product-grid" id="promoGrid"></div>
+    </section>
+
+    <section class="panel">
+        <div class="section-header">
+            <div>
+                <span class="section-tag"><i class="fa-solid fa-chart-line"></i> Mais vendidos</span>
+                <h2>O que a galera está comprando</h2>
+            </div>
+            <div class="pill-group" id="categoryPills">
+                <button type="button" class="pill active" data-category="">Todos</button>
+                <button type="button" class="pill" data-category="Conta">Contas</button>
+                <button type="button" class="pill" data-category="Moeda">Moedas</button>
+                <button type="button" class="pill" data-category="Skin">Skins</button>
+                <button type="button" class="pill" data-category="Item">Itens</button>
+                <button type="button" class="pill" data-category="Serviço">Serviços</button>
+            </div>
+        </div>
+        <div class="product-grid" id="bestGrid"></div>
+        <div class="section-footer">
+            <a class="btn btn-secondary" id="bestMore" href="busca.html?sort=best_selling">Ver mais <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="section-header">
+            <div>
+                <span class="section-tag"><i class="fa-solid fa-bolt"></i> Entrega automática</span>
+                <h2>Receba em segundos, a qualquer hora</h2>
+            </div>
+            <a class="link-more" href="busca.html?delivery=automatica">Ver todos <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="product-grid" id="autoGrid"></div>
+    </section>
+
+    <section class="panel">
+        <div class="section-header">
+            <div>
+                <span class="section-tag gold"><i class="fa-solid fa-star"></i> Avaliações recentes</span>
+                <h2>Quem comprou, recomenda</h2>
+            </div>
+        </div>
+        <div class="review-strip" id="reviewStrip"></div>
+    </section>
+
+    <section class="sell-cta">
+        <div>
+            <h2>Tem conta, skin ou moeda parada?</h2>
+            <p>Anunciar é grátis. Você só paga 10% quando vender, e recebe assim que o comprador confirmar.</p>
+        </div>
+        <a class="btn btn-primary btn-lg" href="menu/anuncio.html?novo=1"><i class="fa-solid fa-bullhorn"></i> Começar a vender</a>
+    </section>
+</main>
+
+<script src="api.js"></script>
+<script src="bg.js"></script>
+<script src="layout.js"></script>
+<script src="home.js"></script>
+</body>
+</html>

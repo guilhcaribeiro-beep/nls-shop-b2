@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conversas - NLS Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="icon" href="img/icone.png" type="image/png">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="chat.css">
+</head>
+<body data-page="chat">
+
+<canvas id="bg"></canvas>
+<div class="page-bg" aria-hidden="true"></div>
+
+<main class="page">
+    <section class="chat-layout" id="chatLayout">
+        <aside class="panel chat-sidebar">
+            <div class="chat-sidebar-head">
+                <h1>Conversas</h1>
+                <p>Cada pedido tem o seu chat, com tudo registrado.</p>
+            </div>
+            <label class="chat-search">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input id="contactSearch" type="search" placeholder="Buscar por pessoa, item ou pedido" aria-label="Buscar conversas">
+            </label>
+            <div class="conversation-list" id="conversations" role="list"></div>
+        </aside>
+
+        <section class="panel chat-panel">
+            <div class="chat-empty" id="chatEmpty">
+                <i class="fa-regular fa-comments"></i>
+                <strong id="chatEmptyTitle">Selecione uma conversa</strong>
+                <span id="chatEmptyText">Escolha um pedido na lista para ver as mensagens.</span>
+            </div>
+
+            <header class="chat-header" id="chatHeader" hidden>
+                <button type="button" class="icon-btn chat-back" id="chatBack" aria-label="Voltar para a lista"><i class="fa-solid fa-arrow-left"></i></button>
+                <img id="chatAvatar" src="img/perfil.png" alt="">
+                <div class="chat-header-info">
+                    <strong><span id="chatTitle"></span> <span class="online-dot" id="chatOnline"></span></strong>
+                    <small id="chatSubtitle"></small>
+                </div>
+                <span class="status-badge" id="chatItemStatus"></span>
+                <a class="btn btn-secondary btn-sm" id="chatOrderLink" href="pedidos.html"><i class="fa-solid fa-receipt"></i><span class="order-link-label">Ver pedido</span></a>
+            </header>
+
+            <div class="chat-status" id="chatStatus" role="status"></div>
+            <div class="messages" id="messages" aria-live="polite"></div>
+
+            <form class="message-form" id="messageForm" hidden>
+                <textarea id="messageInput" rows="1" maxlength="2000" placeholder="Escreva uma mensagem..." aria-label="Mensagem"></textarea>
+                <button type="submit" class="btn btn-primary" id="sendMessage" aria-label="Enviar"><i class="fa-solid fa-paper-plane"></i><span class="send-label">Enviar</span></button>
+            </form>
+        </section>
+    </section>
+</main>
+
+<script src="api.js"></script>
+<script src="bg.js"></script>
+<script src="layout.js"></script>
+<script src="chat.js"></script>
+</body>
+</html>

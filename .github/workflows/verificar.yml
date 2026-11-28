@@ -1,0 +1,35 @@
+name: Validar entrega B2
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  demonstracao:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: helm/kind-action@v1
+        with:
+          cluster_name: nls-b2
+      - name: Provisionar aplicação e monitoramento
+        shell: pwsh
+        run: ./iniciar.ps1 k8s
+      - name: Testar backend e frontend
+        run: |
+          docker run --rm -e JWT_SECRET="$(openssl rand -hex 32)" nls-shop:b2 npm test
+          node --test frontend/tests/*.test.js
+      - name: Capturar cluster, deployment e dashboard
+        run: |
+          npm install --prefix "$RUNNER_TEMP/nls-browser" playwright-core@1.55.0
+          export NODE_PATH="$RUNNER_TEMP/nls-browser/node_modules"
+          export NLS_BROWSER="$(which google-chrome)"
+          kubectl -n nls-b2 port-forward svc/grafana 13000:3000 >/tmp/grafana.log 2>&1 &
+          kubectl -n nls-b2 port-forward svc/shop 13847:3847 >/tmp/shop.log 2>&1 &
+          node scripts/evidencias.cjs
+      - name: Exportar imagem
+        run: docker save nls-shop:b2 | gzip > nls-shop-b2.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: entrega-nls-shop
+          path: |
+            evidencias/
+            nls-shop-b2.tar.gz

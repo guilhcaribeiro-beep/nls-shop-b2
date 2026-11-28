@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meus anúncios - NLS Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="icon" href="../img/icone.png" type="image/png">
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="anuncio.css">
+</head>
+<body data-page="anuncios">
+
+<canvas id="bg"></canvas>
+<div class="page-bg" aria-hidden="true"></div>
+
+<main class="page">
+    <nav class="breadcrumb" aria-label="Você está em">
+        <a href="../home.html">Início</a><i class="fa-solid fa-chevron-right"></i>
+        <a href="../conta.html">Minha conta</a><i class="fa-solid fa-chevron-right"></i>
+        <span>Meus anúncios</span>
+    </nav>
+
+    <section class="panel seller-hero">
+        <div>
+            <span class="section-tag gold"><i class="fa-solid fa-store"></i> Painel do vendedor</span>
+            <h1>Meus anúncios</h1>
+            <p class="muted">Crie, edite e acompanhe seus anúncios. Anunciar é grátis: a taxa de 10% só é cobrada quando você vende.</p>
+        </div>
+        <button type="button" class="btn btn-primary btn-lg" id="createButton"><i class="fa-solid fa-plus"></i> Novo anúncio</button>
+    </section>
+
+    <section class="seller-stats">
+        <article class="panel stat"><i class="fa-solid fa-tags"></i><strong id="statActive">-</strong><span>anúncios ativos</span></article>
+        <article class="panel stat"><i class="fa-regular fa-eye"></i><strong id="statViews">-</strong><span>visualizações</span></article>
+        <article class="panel stat"><i class="fa-solid fa-chart-line"></i><strong id="statSales">-</strong><span>unidades vendidas</span></article>
+        <a class="panel stat pending" href="../pedidos.html?tab=vendas"><i class="fa-solid fa-truck-fast"></i><strong id="statPending">-</strong><span>pedidos para entregar <i class="fa-solid fa-arrow-right"></i></span></a>
+    </section>
+
+    <section class="panel">
+        <div class="section-header">
+            <div>
+                <span class="section-tag"><i class="fa-solid fa-layer-group"></i> Sua vitrine</span>
+                <h2>Anúncios da conta</h2>
+            </div>
+            <div class="pill-group" id="statusFilter">
+                <button type="button" class="pill active" data-status="">Todos</button>
+                <button type="button" class="pill" data-status="Ativo">Ativos</button>
+                <button type="button" class="pill" data-status="Pausado">Pausados</button>
+                <button type="button" class="pill" data-status="esgotado">Sem estoque</button>
+            </div>
+        </div>
+        <div class="ads-grid" id="adsGrid">
+            <div class="skeleton ad-skeleton"></div>
+            <div class="skeleton ad-skeleton"></div>
+            <div class="skeleton ad-skeleton"></div>
+        </div>
+    </section>
+</main>
+
+<script src="../api.js"></script>
+<script src="../bg.js"></script>
+<script src="../layout.js"></script>
+<script src="anuncio.js"></script>
+</body>
+</html>

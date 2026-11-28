@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedido - NLS Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="icon" href="img/icone.png" type="image/png">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="pedido.css">
+</head>
+<body data-page="pedido">
+
+<canvas id="bg"></canvas>
+<div class="page-bg" aria-hidden="true"></div>
+
+<main class="page">
+    <nav class="breadcrumb" aria-label="Você está em">
+        <a href="home.html">Início</a>
+        <i class="fa-solid fa-chevron-right"></i>
+        <a href="pedidos.html" id="crumbList">Meus pedidos</a>
+        <i class="fa-solid fa-chevron-right"></i>
+        <span id="crumbCode">Pedido</span>
+    </nav>
+
+    <section class="panel order-summary" id="orderSummary">
+        <div class="skeleton" style="height:120px"></div>
+    </section>
+
+    <section class="order-items" id="orderItems"></section>
+
+    <section class="panel order-help">
+        <div class="info-box blue">
+            <i class="fa-solid fa-shield-halved"></i>
+            <div>
+                <strong>Como a NLS protege este pedido</strong>
+                <p>O pagamento fica retido até o comprador confirmar o recebimento ou até o prazo de liberação acabar. Se o item não chegar, não funcionar ou for diferente do anúncio, abra um problema antes do prazo e a mediação analisa as conversas do chat. <a href="ajuda.html#disputas">Saiba mais</a></p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="api.js"></script>
+<script src="bg.js"></script>
+<script src="layout.js"></script>
+<script src="pedido.js"></script>
+</body>
+</html>

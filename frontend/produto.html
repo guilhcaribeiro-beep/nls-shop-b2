@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anúncio | NLS Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="icon" href="img/icone.png" type="image/png">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="produto.css">
+</head>
+<body data-page="produto">
+
+<canvas id="bg"></canvas>
+<div class="page-bg" aria-hidden="true"></div>
+
+<main class="page">
+    <nav class="breadcrumb" id="breadcrumb" aria-label="Você está em">
+        <a href="home.html">Início</a><i class="fa-solid fa-chevron-right"></i><a href="busca.html">Anúncios</a>
+    </nav>
+
+    <div id="productRoot">
+        <div class="product-layout">
+            <div class="product-main">
+                <div class="skeleton" style="height:48px;width:70%"></div>
+                <div class="skeleton" style="height:420px"></div>
+            </div>
+            <aside class="product-side">
+                <div class="skeleton" style="height:360px"></div>
+            </aside>
+        </div>
+    </div>
+
+    <section class="panel hidden" id="moreSection">
+        <div class="section-header">
+            <div>
+                <span class="section-tag"><i class="fa-solid fa-store"></i> Do mesmo vendedor</span>
+                <h2 id="moreTitle">Mais anúncios</h2>
+            </div>
+            <a class="link-more" id="moreLink" href="#">Ver perfil completo <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="product-grid" id="moreGrid"></div>
+    </section>
+</main>
+
+<script src="api.js"></script>
+<script src="bg.js"></script>
+<script src="layout.js"></script>
+<script src="produto.js"></script>
+</body>
+</html>

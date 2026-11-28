@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vendedor | NLS Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="icon" href="img/icone.png" type="image/png">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="vendedor.css">
+</head>
+<body data-page="vendedor">
+
+<canvas id="bg"></canvas>
+<div class="page-bg" aria-hidden="true"></div>
+
+<main class="page">
+    <nav class="breadcrumb" id="breadcrumb" aria-label="Você está em">
+        <a href="home.html">Início</a><i class="fa-solid fa-chevron-right"></i><span>Vendedor</span>
+    </nav>
+
+    <section class="panel profile-hero" id="profileHero">
+        <div class="skeleton" style="height:140px;width:100%"></div>
+    </section>
+
+    <div class="profile-tabs" role="tablist">
+        <button type="button" class="pill active" data-tab="anuncios" role="tab" aria-selected="true"><i class="fa-solid fa-tags"></i> Anúncios <small id="productsCount"></small></button>
+        <button type="button" class="pill" data-tab="avaliacoes" role="tab" aria-selected="false"><i class="fa-solid fa-star"></i> Avaliações <small id="reviewsCount"></small></button>
+    </div>
+
+    <section class="panel" id="tab-anuncios">
+        <div class="section-header">
+            <div>
+                <h2>Anúncios ativos</h2>
+                <p>Tudo que este vendedor tem disponível agora.</p>
+            </div>
+            <label class="sort-inline">
+                <span>Ordenar</span>
+                <select id="sortSelect" class="input">
+                    <option value="best_selling">Mais vendidos</option>
+                    <option value="price_asc">Menor preço</option>
+                    <option value="price_desc">Maior preço</option>
+                    <option value="recent">Mais recentes</option>
+                </select>
+            </label>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="panel hidden" id="tab-avaliacoes">
+        <div class="section-header">
+            <div>
+                <h2>Avaliações recebidas</h2>
+                <p>Só quem comprou e confirmou o recebimento pode avaliar.</p>
+            </div>
+        </div>
+        <div class="rating-overview" id="ratingOverview"></div>
+        <div class="seller-reviews" id="reviewList"></div>
+    </section>
+</main>
+
+<script src="api.js"></script>
+<script src="bg.js"></script>
+<script src="layout.js"></script>
+<script src="vendedor.js"></script>
+</body>
+</html>

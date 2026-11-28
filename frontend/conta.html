@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minha conta - NLS Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="icon" href="img/icone.png" type="image/png">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="conta.css">
+</head>
+<body data-page="conta">
+
+<canvas id="bg"></canvas>
+<div class="page-bg" aria-hidden="true"></div>
+
+<main class="page">
+    <nav class="breadcrumb" aria-label="Você está em">
+        <a href="home.html">Início</a><i class="fa-solid fa-chevron-right"></i><span>Minha conta</span>
+    </nav>
+
+    <section class="panel profile-hero">
+        <button type="button" class="profile-avatar" id="avatarButton" title="Trocar foto">
+            <img id="profilePhoto" src="img/perfil.png" alt="Foto de perfil">
+            <span><i class="fa-solid fa-camera"></i></span>
+        </button>
+        <input type="file" id="photoInput" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+
+        <div class="profile-info">
+            <div class="profile-name">
+                <h1 id="profileDisplayName"><span class="skeleton name-skeleton"></span></h1>
+                <span id="verifiedBadge"></span>
+            </div>
+            <p id="profileFullName" class="muted"></p>
+            <div class="profile-meta" id="profileMeta"></div>
+        </div>
+
+        <div class="profile-actions">
+            <button type="button" class="btn btn-secondary" id="editProfileButton"><i class="fa-regular fa-pen-to-square"></i> Editar dados</button>
+            <a class="btn btn-ghost" id="publicProfileLink" href="vendedor.html"><i class="fa-regular fa-id-badge"></i> Perfil público</a>
+        </div>
+    </section>
+
+    <section class="wallet-grid">
+        <article class="panel wallet-card main">
+            <span class="wallet-label"><i class="fa-solid fa-wallet"></i> Saldo total</span>
+            <strong id="balanceValue">-</strong>
+            <small>Use para comprar na NLS sem esperar aprovação.</small>
+            <button type="button" class="btn btn-primary" id="rechargeButton"><i class="fa-solid fa-plus"></i> Recarregar</button>
+        </article>
+        <article class="panel wallet-card">
+            <span class="wallet-label"><i class="fa-solid fa-money-bill-transfer"></i> Disponível para saque</span>
+            <strong id="withdrawableValue">-</strong>
+            <small>Vendas já confirmadas pelos compradores.</small>
+            <button type="button" class="btn btn-success" id="withdrawButton"><i class="fa-brands fa-pix"></i> Sacar via Pix</button>
+        </article>
+        <article class="panel wallet-card">
+            <span class="wallet-label"><i class="fa-solid fa-lock"></i> Retido em vendas</span>
+            <strong id="retainedValue">-</strong>
+            <small>Liberado quando o comprador confirma ou o prazo acaba.</small>
+            <a class="btn btn-ghost" href="transacoes.html"><i class="fa-solid fa-receipt"></i> Ver extrato</a>
+        </article>
+    </section>
+
+    <section class="shortcut-grid">
+        <a class="shortcut" href="pedidos.html"><i class="fa-solid fa-bag-shopping"></i><span><strong>Minhas compras</strong><small>Acompanhe entregas</small></span></a>
+        <a class="shortcut" href="pedidos.html?tab=vendas"><i class="fa-solid fa-store"></i><span><strong>Minhas vendas</strong><small>Entregue seus pedidos</small></span></a>
+        <a class="shortcut" href="menu/anuncio.html"><i class="fa-solid fa-tags"></i><span><strong>Meus anúncios</strong><small id="adsCount">Gerencie seus anúncios</small></span></a>
+        <a class="shortcut" href="fav.html"><i class="fa-regular fa-heart"></i><span><strong>Favoritos</strong><small>Itens salvos</small></span></a>
+        <a class="shortcut" href="transacoes.html"><i class="fa-solid fa-receipt"></i><span><strong>Carteira</strong><small>Extrato completo</small></span></a>
+        <a class="shortcut" href="chat.html"><i class="fa-regular fa-comments"></i><span><strong>Conversas</strong><small>Chats dos pedidos</small></span></a>
+    </section>
+
+    <div class="account-columns">
+        <section class="panel">
+            <div class="section-header">
+                <div>
+                    <span class="section-tag gold"><i class="fa-solid fa-star"></i> Reputação</span>
+                    <h2>Avaliações recebidas</h2>
+                </div>
+            </div>
+            <div class="reputation" id="reputation"></div>
+            <div class="review-list" id="reviewList"></div>
+        </section>
+
+        <section class="panel">
+            <div class="section-header">
+                <div>
+                    <span class="section-tag"><i class="fa-regular fa-bell"></i> Notificações</span>
+                    <h2>Atividade recente</h2>
+                </div>
+            </div>
+            <div class="notification-list" id="notificationList"></div>
+        </section>
+    </div>
+
+    <section class="panel">
+        <div class="section-header">
+            <div>
+                <span class="section-tag"><i class="fa-solid fa-gear"></i> Configurações</span>
+                <h2>Conta e segurança</h2>
+            </div>
+        </div>
+        <div class="settings-list">
+            <button type="button" class="setting-row" id="accountDataButton"><i class="fa-regular fa-user"></i><span><strong>Dados da conta</strong><small>Nome, telefone e data de nascimento</small></span><i class="fa-solid fa-chevron-right"></i></button>
+            <button type="button" class="setting-row" id="passwordButton"><i class="fa-solid fa-key"></i><span><strong>Alterar senha</strong><small>Você será desconectado depois da troca</small></span><i class="fa-solid fa-chevron-right"></i></button>
+            <button type="button" class="setting-row" id="emailButton"><i class="fa-regular fa-envelope"></i><span><strong>Alterar e-mail</strong><small id="emailInfo">-</small></span><i class="fa-solid fa-chevron-right"></i></button>
+            <div class="setting-row static"><i class="fa-solid fa-circle-half-stroke"></i><span><strong>Tema</strong><small>Escolha a aparência do site</small></span>
+                <div class="theme-switch" id="themeSwitch">
+                    <button type="button" data-theme="dark"><i class="fa-solid fa-moon"></i> Escuro</button>
+                    <button type="button" data-theme="light"><i class="fa-solid fa-sun"></i> Claro</button>
+                </div>
+            </div>
+            <button type="button" class="setting-row danger" id="logoutButton"><i class="fa-solid fa-arrow-right-from-bracket"></i><span><strong>Sair da conta</strong><small>Encerrar a sessão neste navegador</small></span><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+    </section>
+</main>
+
+<script src="api.js"></script>
+<script src="bg.js"></script>
+<script src="layout.js"></script>
+<script src="conta.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Central de ajuda - NLS Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="icon" href="img/icone.png" type="image/png">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="ajuda.css">
+</head>
+<body data-page="ajuda">
+
+<canvas id="bg"></canvas>
+<div class="page-bg" aria-hidden="true"></div>
+
+<main class="page">
+    <nav class="breadcrumb" aria-label="Você está em">
+        <a href="home.html">Início</a><i class="fa-solid fa-chevron-right"></i><span>Central de ajuda</span>
+    </nav>
+
+    <section class="panel help-hero">
+        <span class="section-tag gold"><i class="fa-regular fa-life-ring"></i> Central de ajuda</span>
+        <h1>Como a NLS Shop funciona</h1>
+        <p>Tudo o que você precisa saber para comprar e vender com segurança, em poucos minutos de leitura.</p>
+        <div class="info-box warning">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>A NLS Shop é um projeto acadêmico (TCC TDS-2026-99). Todos os pagamentos, saques e recargas são <strong>simulados</strong>: nenhum dinheiro real é movimentado.</span>
+        </div>
+    </section>
+
+    <div class="help-layout">
+        <aside class="panel help-nav">
+            <strong>Nesta página</strong>
+            <a href="#como-comprar"><i class="fa-solid fa-bag-shopping"></i> Como comprar</a>
+            <a href="#como-vender"><i class="fa-solid fa-store"></i> Como vender</a>
+            <a href="#prazos"><i class="fa-regular fa-clock"></i> Prazos</a>
+            <a href="#taxas"><i class="fa-solid fa-percent"></i> Taxas</a>
+            <a href="#disputas"><i class="fa-solid fa-scale-balanced"></i> Problemas e reembolso</a>
+            <a href="#seguranca"><i class="fa-solid fa-shield-halved"></i> Segurança</a>
+            <a href="#faq"><i class="fa-regular fa-circle-question"></i> Perguntas frequentes</a>
+            <a href="#termos"><i class="fa-solid fa-file-contract"></i> Termos de uso</a>
+        </aside>
+
+        <div class="help-content">
+            <section class="panel help-section" id="como-comprar">
+                <h2><i class="fa-solid fa-bag-shopping"></i> Como comprar</h2>
+                <ol class="help-steps">
+                    <li><strong>Encontre o anúncio.</strong> Busque pelo nome do jogo ou do item, ou navegue pelos jogos. Use os filtros de preço, categoria e entrega automática.</li>
+                    <li><strong>Confira o vendedor.</strong> Veja a nota, as avaliações, o número de vendas e se a conta é verificada. Ficou com dúvida? Faça uma pergunta no anúncio.</li>
+                    <li><strong>Pague com proteção.</strong> Use saldo NLS, Pix ou cartão. O valor fica retido pela NLS e o vendedor ainda não recebe.</li>
+                    <li><strong>Receba no chat do pedido.</strong> Na entrega automática o item chega na hora. Na manual, o vendedor tem até 48h para entregar.</li>
+                    <li><strong>Confirme e avalie.</strong> Deu tudo certo? Confirme o recebimento na página do pedido e deixe sua avaliação.</li>
+                </ol>
+                <a class="btn btn-secondary" href="busca.html"><i class="fa-solid fa-magnifying-glass"></i> Explorar anúncios</a>
+            </section>
+
+            <section class="panel help-section" id="como-vender">
+                <h2><i class="fa-solid fa-store"></i> Como vender</h2>
+                <ol class="help-steps">
+                    <li><strong>Crie seu anúncio.</strong> Em "Meus anúncios", clique em "Novo anúncio" e informe título, jogo, categoria, preço, estoque e uma boa descrição.</li>
+                    <li><strong>Escolha o tipo de entrega.</strong> Na automática, você cadastra o conteúdo (login, código) e ele é entregue sozinho após o pagamento. Na manual, você entrega pelo chat.</li>
+                    <li><strong>Entregue o pedido.</strong> Quando vender, você recebe uma notificação. Entregue no chat e clique em "Marcar como entregue" no pedido.</li>
+                    <li><strong>Receba o pagamento.</strong> O valor é liberado quando o comprador confirma ou quando o prazo de liberação termina. Depois é só sacar via Pix.</li>
+                </ol>
+                <a class="btn btn-secondary" href="menu/anuncio.html?novo=1"><i class="fa-solid fa-bullhorn"></i> Criar anúncio</a>
+            </section>
+
+            <section class="panel help-section" id="prazos">
+                <h2><i class="fa-regular fa-clock"></i> Prazos</h2>
+                <div class="deadline-grid">
+                    <article><strong>48 horas</strong><span>para o vendedor entregar um pedido de entrega manual.</span></article>
+                    <article><strong>4 dias</strong><span>após a entrega, para liberar automaticamente Moedas, Itens e Skins.</span></article>
+                    <article><strong>7 dias</strong><span>após a entrega, para liberar automaticamente Contas e Serviços.</span></article>
+                    <article><strong>Na hora</strong><span>quando o comprador confirma o recebimento, o valor é liberado ao vendedor.</span></article>
+                </div>
+                <p class="muted">Durante o prazo de liberação o comprador pode abrir um problema. A página do pedido mostra uma contagem regressiva com o tempo restante.</p>
+            </section>
+
+            <section class="panel help-section" id="taxas">
+                <h2><i class="fa-solid fa-percent"></i> Taxas</h2>
+                <div class="fee-box">
+                    <div><strong>Grátis</strong><span>para anunciar e para comprar</span></div>
+                    <div><strong>10%</strong><span>de taxa de intermediação, paga pelo vendedor só quando vende</span></div>
+                    <div><strong>R$ 0</strong><span>para sacar via Pix</span></div>
+                </div>
+                <p class="muted">Exemplo: uma venda de R$ 100,00 rende R$ 90,00 ao vendedor. O comprador paga apenas o preço do anúncio (no cartão parcelado há juros, mostrados antes de pagar).</p>
+            </section>
+
+            <section class="panel help-section" id="disputas">
+                <h2><i class="fa-solid fa-scale-balanced"></i> Problemas com a compra e reembolso</h2>
+                <ul class="help-list">
+                    <li><strong>Abrir um problema:</strong> na página do pedido, clique em "Problema com a compra?" e descreva o que aconteceu. O valor fica bloqueado e não é liberado ao vendedor.</li>
+                    <li><strong>Mediação:</strong> a equipe NLS analisa o chat do pedido e a descrição do problema e decide se o valor volta para você ou vai para o vendedor.</li>
+                    <li><strong>Reembolso:</strong> quando aprovado, o valor volta na hora para o seu saldo NLS.</li>
+                    <li><strong>Atraso na entrega:</strong> se o vendedor não entregar em 48h, o botão "Cancelar e reembolsar" aparece no pedido e o dinheiro volta imediatamente.</li>
+                </ul>
+            </section>
+
+            <section class="panel help-section" id="seguranca">
+                <h2><i class="fa-solid fa-shield-halved"></i> Segurança</h2>
+                <ul class="help-list">
+                    <li>Converse e combine tudo pelo chat do pedido. Ele fica registrado e é usado na mediação.</li>
+                    <li>Nunca pague fora da plataforma: fora da NLS seu dinheiro não tem proteção.</li>
+                    <li>Ao receber uma conta, troque a senha e o e-mail assim que entrar.</li>
+                    <li>Prefira vendedores verificados e com boas avaliações.</li>
+                    <li>A NLS nunca pede sua senha por mensagem.</li>
+                </ul>
+            </section>
+
+            <section class="panel help-section" id="faq">
+                <h2><i class="fa-regular fa-circle-question"></i> Perguntas frequentes</h2>
+                <div class="faq">
+                    <details><summary>Preciso de conta para comprar?</summary><p>Sim. Criar conta é grátis e leva menos de um minuto. Com a mesma conta você compra e vende.</p></details>
+                    <details><summary>O que é entrega automática?</summary><p>É quando o vendedor deixa o conteúdo cadastrado (login, código de resgate). Assim que o pagamento é aprovado, ele aparece no chat do pedido, a qualquer hora.</p></details>
+                    <details><summary>Quando o vendedor recebe o dinheiro?</summary><p>Quando você confirma o recebimento, ou automaticamente depois do prazo de liberação (4 ou 7 dias após a entrega), se não houver problema aberto.</p></details>
+                    <details><summary>Posso cancelar uma compra?</summary><p>Se o vendedor não entregar em 48h, você pode cancelar e receber o reembolso na hora. Depois da entrega, use "Problema com a compra?" se algo estiver errado.</p></details>
+                    <details><summary>Como funciona o cupom?</summary><p>Digite o cupom no carrinho e clique em "Aplicar". O desconto é validado pelo servidor e aparece no resumo antes de pagar. Experimente o cupom NLS10.</p></details>
+                    <details><summary>Como verifico minha conta?</summary><p>Cadastre um telefone em "Minha conta" e clique em "Verificar conta". Contas verificadas ganham um selo no perfil e nos anúncios.</p></details>
+                    <details><summary>Como saco meu saldo?</summary><p>Em "Minha conta", clique em "Sacar via Pix" e escolha o valor. Só o valor de vendas já liberadas pode ser sacado; recargas ficam para compras.</p></details>
+                </div>
+            </section>
+
+            <section class="panel help-section" id="termos">
+                <h2><i class="fa-solid fa-file-contract"></i> Termos de uso</h2>
+                <ol class="terms">
+                    <li>A NLS Shop é um projeto acadêmico de demonstração. Pagamentos, recargas e saques são simulados.</li>
+                    <li>O usuário é responsável pelas informações que publica e pela veracidade dos anúncios.</li>
+                    <li>É proibido anunciar itens obtidos de forma ilegal, contas roubadas ou conteúdo que viole as regras dos jogos.</li>
+                    <li>Negociações devem acontecer dentro da plataforma, pelo chat do pedido.</li>
+                    <li>A NLS retém o pagamento até a confirmação do comprador ou o fim do prazo de liberação e pode mediar disputas, decidindo pelo reembolso ou pela liberação.</li>
+                    <li>A taxa de intermediação de 10% é descontada do valor recebido pelo vendedor.</li>
+                    <li>Contas com fraude ou abuso podem ser suspensas.</li>
+                    <li>Dados pessoais são usados apenas para o funcionamento da plataforma, com senhas armazenadas de forma criptografada.</li>
+                </ol>
+            </section>
+        </div>
+    </div>
+</main>
+
+<script src="api.js"></script>
+<script src="bg.js"></script>
+<script src="layout.js"></script>
+</body>
+</html>

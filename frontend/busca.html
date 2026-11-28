@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buscar anúncios | NLS Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="icon" href="img/icone.png" type="image/png">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="busca.css">
+</head>
+<body data-page="busca">
+
+<canvas id="bg"></canvas>
+<div class="page-bg" aria-hidden="true"></div>
+
+<main class="page">
+    <nav class="breadcrumb" id="breadcrumb" aria-label="Você está em">
+        <a href="home.html">Início</a><i class="fa-solid fa-chevron-right"></i><span>Anúncios</span>
+    </nav>
+
+    <section class="search-head">
+        <div class="search-title">
+            <img id="gameCover" class="game-cover hidden" alt="">
+            <div>
+                <span class="section-tag gold" id="titleTag"><i class="fa-solid fa-store"></i> Comprar e vender</span>
+                <h1 id="resultTitle">Todos os anúncios</h1>
+                <p id="resultCount" class="muted">Carregando anúncios...</p>
+            </div>
+        </div>
+        <div class="search-tools">
+            <button type="button" class="btn btn-secondary filter-toggle" id="filterToggle"><i class="fa-solid fa-sliders"></i> Filtros <span class="count-badge" id="filterCount" hidden>0</span></button>
+            <label class="sort-box">
+                <span>Ordenar por</span>
+                <select id="sortSelect" class="input">
+                    <option value="relevance">Mais relevantes</option>
+                    <option value="best_selling">Mais vendidos</option>
+                    <option value="price_asc">Menor preço</option>
+                    <option value="price_desc">Maior preço</option>
+                    <option value="rating">Melhor avaliados</option>
+                    <option value="recent">Mais recentes</option>
+                </select>
+            </label>
+        </div>
+    </section>
+
+    <div class="active-filters" id="activeFilters"></div>
+
+    <section class="search-layout">
+        <aside class="filters panel" id="filtersPanel" aria-label="Filtros">
+            <div class="filters-head">
+                <strong><i class="fa-solid fa-sliders"></i> Filtros</strong>
+                <button type="button" class="nls-modal-close filters-close" id="filtersClose" aria-label="Fechar filtros"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="filter-group">
+                <h3>Jogo</h3>
+                <div class="filter-list" id="gameList"><div class="skeleton" style="height:120px"></div></div>
+            </div>
+
+            <div class="filter-group">
+                <h3>Categoria</h3>
+                <div class="filter-list" id="categoryList"><div class="skeleton" style="height:90px"></div></div>
+            </div>
+
+            <form class="filter-group" id="priceForm">
+                <h3>Preço</h3>
+                <div class="price-row">
+                    <div class="field"><label for="minPrice">Mínimo</label><input id="minPrice" type="number" min="0" step="0.01" placeholder="R$ 0"></div>
+                    <div class="field"><label for="maxPrice">Máximo</label><input id="maxPrice" type="number" min="0" step="0.01" placeholder="R$ 999"></div>
+                </div>
+                <button type="submit" class="btn btn-secondary btn-sm btn-block">Aplicar preço</button>
+            </form>
+
+            <div class="filter-group">
+                <h3>Entrega</h3>
+                <div class="filter-list" id="deliveryList">
+                    <button type="button" class="filter-option" data-delivery=""><span><i class="fa-solid fa-truck-fast"></i> Qualquer</span></button>
+                    <button type="button" class="filter-option" data-delivery="automatica"><span><i class="fa-solid fa-bolt"></i> Automática</span><small>na hora</small></button>
+                    <button type="button" class="filter-option" data-delivery="manual"><span><i class="fa-regular fa-comments"></i> Manual</span><small>pelo chat</small></button>
+                </div>
+            </div>
+
+            <div class="info-box blue filters-tip">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>Toda compra é intermediada: o vendedor só recebe depois que você confirma.</span>
+            </div>
+
+            <button type="button" class="btn btn-ghost btn-block" id="clearAll"><i class="fa-solid fa-eraser"></i> Limpar filtros</button>
+        </aside>
+
+        <div class="results">
+            <div class="product-grid" id="resultGrid"></div>
+            <nav class="pagination" id="pagination" aria-label="Páginas"></nav>
+        </div>
+    </section>
+    <div class="filters-backdrop" id="filtersBackdrop"></div>
+</main>
+
+<script src="api.js"></script>
+<script src="bg.js"></script>
+<script src="layout.js"></script>
+<script src="busca.js"></script>
+</body>
+</html>

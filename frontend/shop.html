@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carrinho - NLS Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="icon" href="img/icone.png" type="image/png">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="shop.css">
+</head>
+<body data-page="carrinho">
+
+<canvas id="bg"></canvas>
+<div class="page-bg" aria-hidden="true"></div>
+
+<main class="page">
+    <nav class="breadcrumb" aria-label="Você está em">
+        <a href="home.html">Início</a><i class="fa-solid fa-chevron-right"></i><span>Carrinho</span>
+    </nav>
+
+    <div class="cart-title">
+        <h1>Seu carrinho</h1>
+        <span class="muted" id="cartCount"></span>
+    </div>
+
+    <div class="cart-layout" id="cartLayout">
+        <section class="panel cart-items">
+            <div class="cart-items-head" id="cartItemsHead" hidden>
+                <label class="check-line"><input type="checkbox" id="selectAll"> <span>Selecionar todos</span></label>
+                <span class="muted" id="selectedInfo"></span>
+            </div>
+            <div class="cart-list" id="cartList">
+                <div class="skeleton cart-skeleton"></div>
+                <div class="skeleton cart-skeleton"></div>
+            </div>
+        </section>
+
+        <aside class="panel cart-summary" id="cartSummary">
+            <h2>Resumo do pedido</h2>
+
+            <div class="summary-lines">
+                <div class="summary-line"><span id="subtotalLabel">Subtotal</span><strong id="subtotalValue"><span class="skeleton line-skeleton"></span></strong></div>
+                <div class="summary-line discount" id="discountLine" hidden><span>Desconto do cupom</span><strong id="discountValue"></strong></div>
+                <div class="summary-line" id="installmentLine" hidden><span>Juros do parcelamento</span><strong id="installmentValue"></strong></div>
+            </div>
+
+            <form class="coupon-form" id="couponForm">
+                <div class="field">
+                    <label for="couponInput">Cupom de desconto</label>
+                    <div class="coupon-row">
+                        <input id="couponInput" type="text" placeholder="Digite seu cupom" autocomplete="off">
+                        <button type="submit" class="btn btn-secondary">Aplicar</button>
+                    </div>
+                </div>
+                <div id="couponApplied"></div>
+            </form>
+
+            <div class="field">
+                <span class="field-label">Forma de pagamento</span>
+                <div class="payment-options" id="paymentOptions">
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="saldo">
+                        <i class="fa-solid fa-wallet"></i>
+                        <span><strong>Saldo NLS</strong><small id="balanceInfo">Carregando saldo...</small></span>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="pix" checked>
+                        <i class="fa-brands fa-pix"></i>
+                        <span><strong>Pix</strong><small>Aprovação na hora</small></span>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="cartao">
+                        <i class="fa-regular fa-credit-card"></i>
+                        <span><strong>Cartão de crédito</strong><small>Em até 5x</small></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="payment-details" id="pixDetails">
+                <p class="muted"><i class="fa-solid fa-qrcode"></i> O QR Code do Pix é gerado ao confirmar. Pagamento simulado para fins acadêmicos.</p>
+            </div>
+
+            <div class="payment-details" id="cardDetails" hidden>
+                <div class="field">
+                    <label for="cardNumber">Número do cartão</label>
+                    <input id="cardNumber" type="text" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000" autocomplete="off">
+                </div>
+                <div class="field-row">
+                    <div class="field">
+                        <label for="cardName">Nome no cartão</label>
+                        <input id="cardName" type="text" placeholder="Como está no cartão" autocomplete="off">
+                    </div>
+                    <div class="field">
+                        <label for="installments">Parcelas</label>
+                        <select id="installments"></select>
+                    </div>
+                </div>
+                <small class="muted">Cartão simulado: nenhum dado é enviado ou armazenado.</small>
+            </div>
+
+            <div class="summary-total">
+                <span>Total</span>
+                <strong id="totalValue">-</strong>
+            </div>
+
+            <div class="info-box">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>Seu pagamento fica retido pela NLS até você confirmar o recebimento. A taxa de intermediação já está inclusa e é paga pelo vendedor.</span>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-lg btn-block" id="checkoutButton" disabled>
+                <i class="fa-solid fa-lock"></i> Finalizar compra
+            </button>
+            <a class="btn btn-ghost btn-block" href="busca.html">Continuar comprando</a>
+        </aside>
+    </div>
+</main>
+
+<script src="api.js"></script>
+<script src="bg.js"></script>
+<script src="layout.js"></script>
+<script src="shop.js"></script>
+</body>
+</html>

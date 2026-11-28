@@ -1,0 +1,536 @@
+/* Hero */
+
+.hero-panel{
+display:grid;
+grid-template-columns:1.35fr 0.9fr;
+gap:22px;
+padding:30px;
+position:relative;
+overflow:hidden;
+isolation:isolate;
+background:var(--panel);
+border:1px solid rgba(246,196,83,0.2);
+border-radius:26px;
+box-shadow:0 0 24px rgba(255,216,94,0.14), var(--shadow);
+backdrop-filter:blur(12px);
+}
+
+.hero-panel::before{
+content:"";
+position:absolute;
+inset:0;
+padding:2px;
+border-radius:26px;
+background:conic-gradient(from var(--led-angle), transparent 0deg, #ff4d4d 55deg, #fff7b2 92deg, #f6c453 128deg, transparent 180deg, transparent 360deg);
+animation:dealLedBorder 2.4s linear infinite;
+pointer-events:none;
+z-index:0;
+-webkit-mask:
+linear-gradient(#000 0 0) content-box,
+linear-gradient(#000 0 0);
+-webkit-mask-composite:xor;
+mask-composite:exclude;
+}
+
+.hero-panel > *{
+position:relative;
+z-index:1;
+}
+
+@keyframes dealLedBorder{
+to{
+--led-angle:360deg;
+}
+}
+
+.hero-copy{
+display:flex;
+flex-direction:column;
+gap:18px;
+justify-content:center;
+}
+
+.hero-copy h1{
+font-size:clamp(28px, 3.6vw, 44px);
+line-height:1.12;
+letter-spacing:-0.01em;
+}
+
+.hero-copy > p{
+color:var(--muted);
+font-size:16px;
+line-height:1.65;
+max-width:560px;
+}
+
+.hero-search{
+display:flex;
+align-items:center;
+gap:12px;
+padding:8px 8px 8px 18px;
+border-radius:18px;
+background:rgba(255,255,255,0.06);
+border:1px solid rgba(246,196,83,0.3);
+box-shadow:0 14px 30px rgba(0,0,0,0.25);
+}
+
+.hero-search:focus-within{
+border-color:rgba(246,196,83,0.7);
+}
+
+.hero-search i{
+color:var(--accent);
+}
+
+.hero-search input{
+flex:1;
+min-width:0;
+border:none;
+outline:none;
+background:transparent;
+font-size:16px;
+padding:8px 0;
+}
+
+.hero-search input::placeholder{
+color:var(--subtle);
+}
+
+.hero-popular{
+display:flex;
+align-items:center;
+gap:12px;
+flex-wrap:wrap;
+}
+
+.hero-popular > span{
+font-size:13px;
+color:var(--muted);
+display:inline-flex;
+align-items:center;
+gap:6px;
+}
+
+.hero-popular > span i{
+color:var(--promo);
+}
+
+.hero-benefits{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+}
+
+.hero-benefits span{
+display:inline-flex;
+align-items:center;
+gap:8px;
+padding:9px 12px;
+border-radius:12px;
+background:rgba(255,255,255,0.04);
+border:1px solid var(--panel-border);
+font-size:13px;
+color:var(--muted);
+}
+
+.hero-benefits i{
+color:var(--success);
+}
+
+.hero-side{
+display:flex;
+flex-direction:column;
+gap:14px;
+}
+
+.daily-deal{
+position:relative;
+flex:1;
+display:flex;
+flex-direction:column;
+gap:12px;
+padding:22px;
+border-radius:22px;
+overflow:hidden;
+text-decoration:none;
+color:#fff;
+border:1px solid rgba(255,196,83,0.46);
+background:
+linear-gradient(135deg, rgba(255,77,77,0.92), rgba(245,158,11,0.84)),
+linear-gradient(160deg, rgba(35,12,12,0.96), rgba(41,24,8,0.96));
+box-shadow:0 24px 46px rgba(255,77,77,0.24), 0 18px 38px rgba(0,0,0,0.44);
+transition:transform 0.25s ease;
+}
+
+.daily-deal:hover{
+transform:translateY(-4px);
+}
+
+.daily-deal::after{
+content:"Oferta relâmpago";
+position:absolute;
+top:18px;
+right:-44px;
+width:180px;
+padding:8px 0;
+text-align:center;
+background:#fff;
+color:#b91c1c;
+font-size:11px;
+font-weight:800;
+text-transform:uppercase;
+transform:rotate(35deg);
+box-shadow:0 8px 18px rgba(0,0,0,0.18);
+}
+
+.deal-image{
+flex:1;
+min-height:150px;
+max-height:260px;
+border-radius:16px;
+overflow:hidden;
+border:1px solid rgba(255,255,255,0.3);
+}
+
+.deal-image img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
+}
+
+.deal-label{
+font-size:12px;
+font-weight:700;
+text-transform:uppercase;
+letter-spacing:0.08em;
+opacity:0.9;
+}
+
+.daily-deal h3{
+font-size:20px;
+line-height:1.25;
+padding-right:40px;
+}
+
+.deal-footer{
+display:flex;
+align-items:flex-end;
+justify-content:space-between;
+gap:12px;
+margin-top:auto;
+}
+
+.deal-price small{
+display:block;
+text-decoration:line-through;
+opacity:0.8;
+font-size:13px;
+}
+
+.deal-price strong{
+font-size:28px;
+line-height:1;
+}
+
+.deal-timer{
+display:inline-flex;
+align-items:center;
+gap:6px;
+padding:8px 12px;
+border-radius:12px;
+background:rgba(0,0,0,0.25);
+font-size:13px;
+font-weight:600;
+}
+
+.hero-stats{
+display:grid;
+grid-template-columns:repeat(3, minmax(0, 1fr));
+gap:10px;
+}
+
+.stat-card{
+padding:14px;
+border-radius:16px;
+background:rgba(255,255,255,0.04);
+border:1px solid var(--panel-border);
+display:flex;
+flex-direction:column;
+gap:2px;
+}
+
+.stat-card strong{
+font-size:20px;
+color:var(--accent);
+}
+
+.stat-card span{
+font-size:12px;
+color:var(--muted);
+}
+
+/* Games */
+
+.game-grid{
+display:grid;
+grid-template-columns:repeat(4, minmax(0, 1fr));
+gap:14px;
+}
+
+.game-card{
+position:relative;
+aspect-ratio:16 / 10;
+border-radius:20px;
+overflow:hidden;
+text-decoration:none;
+color:#fff;
+border:1px solid var(--panel-border);
+box-shadow:0 14px 28px rgba(0,0,0,0.3);
+transition:transform 0.25s ease, border-color 0.25s ease;
+}
+
+.game-card:hover{
+transform:translateY(-5px);
+border-color:rgba(246,196,83,0.5);
+}
+
+.game-card img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
+transition:transform 0.4s ease;
+}
+
+.game-card:hover img{
+transform:scale(1.06);
+}
+
+.game-card::after{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(180deg, transparent 35%, rgba(2,6,17,0.92) 100%);
+}
+
+.game-card-info{
+position:absolute;
+left:14px;
+right:14px;
+bottom:14px;
+z-index:1;
+display:flex;
+flex-direction:column;
+gap:2px;
+}
+
+.game-card-info strong{
+font-size:16px;
+line-height:1.2;
+}
+
+.game-card-info span{
+font-size:12px;
+color:#d7def2;
+}
+
+/* How It Works */
+
+.steps{
+list-style:none;
+display:grid;
+grid-template-columns:repeat(4, minmax(0, 1fr));
+gap:14px;
+counter-reset:step;
+}
+
+.steps li{
+position:relative;
+display:flex;
+flex-direction:column;
+gap:8px;
+padding:20px;
+border-radius:18px;
+background:rgba(255,255,255,0.03);
+border:1px solid var(--panel-border);
+counter-increment:step;
+}
+
+.steps li::before{
+content:counter(step);
+position:absolute;
+top:16px;
+right:18px;
+font-size:30px;
+font-weight:800;
+color:rgba(246,196,83,0.18);
+}
+
+.steps i{
+width:44px;
+height:44px;
+border-radius:12px;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+background:var(--accent-soft);
+color:var(--accent);
+font-size:18px;
+}
+
+.steps strong{
+font-size:16px;
+}
+
+.steps span{
+color:var(--muted);
+font-size:13px;
+line-height:1.55;
+}
+
+/* Sections */
+
+.section-footer{
+display:flex;
+justify-content:center;
+margin-top:20px;
+}
+
+.review-strip{
+display:grid;
+grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));
+gap:14px;
+}
+
+.review-card{
+display:flex;
+flex-direction:column;
+gap:10px;
+padding:18px;
+border-radius:18px;
+background:rgba(255,255,255,0.03);
+border:1px solid var(--panel-border);
+}
+
+.review-card header{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.review-card header img{
+width:38px;
+height:38px;
+border-radius:50%;
+object-fit:cover;
+}
+
+.review-card header div{
+display:flex;
+flex-direction:column;
+line-height:1.3;
+}
+
+.review-card header small{
+color:var(--subtle);
+font-size:12px;
+}
+
+.review-card p{
+font-size:14px;
+line-height:1.55;
+}
+
+.review-card a{
+font-size:12px;
+color:var(--muted);
+text-decoration:none;
+}
+
+.review-card a:hover{
+color:var(--accent);
+}
+
+.sell-cta{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+flex-wrap:wrap;
+padding:30px;
+border-radius:26px;
+background:
+linear-gradient(135deg, rgba(246,196,83,0.16), rgba(91,140,255,0.16)),
+var(--panel);
+border:1px solid rgba(246,196,83,0.3);
+box-shadow:var(--shadow);
+}
+
+.sell-cta h2{
+font-size:24px;
+margin-bottom:6px;
+}
+
+.sell-cta p{
+color:var(--muted);
+max-width:560px;
+line-height:1.6;
+}
+
+/* Responsive */
+
+@media (max-width: 1080px){
+.hero-panel{
+grid-template-columns:1fr;
+}
+
+.game-grid{
+grid-template-columns:repeat(2, minmax(0, 1fr));
+}
+
+.steps{
+grid-template-columns:repeat(2, minmax(0, 1fr));
+}
+}
+
+@media (max-width: 560px){
+.hero-panel{
+padding:20px;
+}
+
+.hero-search{
+flex-wrap:wrap;
+padding:10px;
+}
+
+.hero-search .btn{
+width:100%;
+}
+
+.steps{
+grid-template-columns:1fr;
+}
+
+.game-grid{
+gap:10px;
+}
+
+.game-card{
+aspect-ratio:4 / 3;
+}
+
+.game-card-info{
+left:10px;
+right:10px;
+bottom:10px;
+}
+
+.game-card-info strong{
+font-size:14px;
+}
+
+.game-card-info span{
+font-size:11px;
+}
+}

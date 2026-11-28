@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carteira - NLS Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="icon" href="img/icone.png" type="image/png">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="transacoes.css">
+</head>
+<body data-page="transacoes">
+
+<canvas id="bg"></canvas>
+<div class="page-bg" aria-hidden="true"></div>
+
+<main class="page">
+    <section class="wallet-hero">
+        <div class="wallet-balance">
+            <span class="section-tag gold"><i class="fa-solid fa-wallet"></i> Carteira NLS</span>
+            <small>Saldo total</small>
+            <strong id="walletBalance">-</strong>
+            <div class="wallet-split">
+                <span><i class="fa-solid fa-circle-check"></i> Disponível para saque <b id="walletWithdrawable">-</b></span>
+                <span><i class="fa-solid fa-lock"></i> Retido em vendas <b id="walletRetained">-</b></span>
+            </div>
+        </div>
+        <div class="wallet-actions">
+            <button type="button" class="btn btn-primary btn-lg" id="rechargeButton"><i class="fa-solid fa-plus"></i> Recarregar</button>
+            <button type="button" class="btn btn-secondary btn-lg" id="withdrawButton"><i class="fa-solid fa-arrow-up-from-bracket"></i> Sacar via Pix</button>
+            <p>Recargas e saques são simulados para fins acadêmicos.</p>
+        </div>
+    </section>
+
+    <section class="summary-grid" id="summaryGrid"></section>
+
+    <section class="panel">
+        <div class="section-header">
+            <div>
+                <span class="section-tag"><i class="fa-solid fa-list"></i> Extrato</span>
+                <h2>Movimentações</h2>
+            </div>
+            <div class="pill-group" id="typePills">
+                <button type="button" class="pill active" data-type="all">Todas</button>
+                <button type="button" class="pill" data-type="compra">Compras</button>
+                <button type="button" class="pill" data-type="venda">Vendas</button>
+                <button type="button" class="pill" data-type="recarga">Recargas</button>
+                <button type="button" class="pill" data-type="saque">Saques</button>
+                <button type="button" class="pill" data-type="reembolso">Reembolsos</button>
+            </div>
+        </div>
+        <div class="tx-list" id="txList"></div>
+    </section>
+</main>
+
+<script src="api.js"></script>
+<script src="bg.js"></script>
+<script src="layout.js"></script>
+<script src="transacoes.js"></script>
+</body>
+</html>

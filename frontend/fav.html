@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Favoritos | NLS Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="icon" href="img/icone.png" type="image/png">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="fav.css">
+</head>
+<body data-page="favoritos">
+
+<canvas id="bg"></canvas>
+<div class="page-bg" aria-hidden="true"></div>
+
+<main class="page">
+    <nav class="breadcrumb" aria-label="Você está em">
+        <a href="home.html">Início</a><i class="fa-solid fa-chevron-right"></i><a href="conta.html">Minha conta</a><i class="fa-solid fa-chevron-right"></i><span>Favoritos</span>
+    </nav>
+
+    <section class="panel fav-hero">
+        <div>
+            <span class="section-tag promo"><i class="fa-solid fa-heart"></i> Favoritos</span>
+            <h1>Itens que você salvou</h1>
+            <p class="muted">Acompanhe preços e compre quando quiser. Promoções aparecem destacadas.</p>
+        </div>
+        <div class="fav-stats">
+            <div class="fav-stat"><strong id="favCount">-</strong><span>itens salvos</span></div>
+            <div class="fav-stat"><strong id="favPromos">-</strong><span>em promoção</span></div>
+            <div class="fav-stat"><strong id="favTotal">-</strong><span>valor total</span></div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="section-header">
+            <div>
+                <h2>Sua lista</h2>
+            </div>
+            <div class="pill-group" id="favFilters"></div>
+        </div>
+        <div class="product-grid" id="favGrid"></div>
+    </section>
+</main>
+
+<div class="undo-bar" id="undoBar" role="status" aria-live="polite">
+    <span id="undoText">Removido dos favoritos.</span>
+    <button type="button" class="btn btn-secondary btn-sm" id="undoButton"><i class="fa-solid fa-rotate-left"></i> Desfazer</button>
+</div>
+
+<script src="api.js"></script>
+<script src="bg.js"></script>
+<script src="layout.js"></script>
+<script src="fav.js"></script>
+</body>
+</html>

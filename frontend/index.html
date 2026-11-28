@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrar - NLS Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="icon" href="img/icone.png" type="image/png">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="login">
+
+<canvas id="bg"></canvas>
+<div class="page-bg" aria-hidden="true"></div>
+
+<main class="auth-page">
+    <section class="auth-brand">
+        <a href="home.html" class="auth-logo" aria-label="Página inicial da NLS Shop">
+            <img src="img/logo.png" alt="NLS Shop">
+        </a>
+        <h1>Seu marketplace gamer com compra protegida.</h1>
+        <p>Contas, moedas, skins e serviços dos seus jogos favoritos, com o pagamento retido até você confirmar que recebeu.</p>
+        <ul class="auth-benefits">
+            <li><i class="fa-solid fa-lock"></i><span><strong>Dinheiro protegido</strong>O vendedor só recebe depois da sua confirmação.</span></li>
+            <li><i class="fa-solid fa-bolt"></i><span><strong>Entrega automática</strong>Vários anúncios entregam no chat em segundos.</span></li>
+            <li><i class="fa-solid fa-scale-balanced"></i><span><strong>Mediação justa</strong>Deu problema? A equipe NLS analisa e reembolsa.</span></li>
+        </ul>
+        <a class="auth-skip" href="home.html"><i class="fa-solid fa-arrow-left"></i> Continuar sem login</a>
+    </section>
+
+    <section class="auth-card panel">
+        <div class="auth-tabs" role="tablist">
+            <button type="button" class="auth-tab active" data-view="login" role="tab">Entrar</button>
+            <button type="button" class="auth-tab" data-view="register" role="tab">Criar conta</button>
+        </div>
+
+        <form class="auth-form active" id="loginForm" data-view="login" novalidate>
+            <div class="auth-head">
+                <h2>Bem-vindo de volta</h2>
+                <p>Entre para comprar, vender e acompanhar seus pedidos.</p>
+            </div>
+            <div class="field">
+                <label for="loginEmail">E-mail</label>
+                <input id="loginEmail" type="email" autocomplete="email" placeholder="seu@email.com" required>
+            </div>
+            <div class="field">
+                <label for="loginPassword">Senha</label>
+                <div class="password-field">
+                    <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Sua senha" required>
+                    <button type="button" class="toggle-password" data-toggle="loginPassword" aria-label="Mostrar senha"><i class="fa-regular fa-eye"></i></button>
+                </div>
+            </div>
+            <p class="form-error" id="loginError" role="alert"></p>
+            <button type="submit" class="btn btn-primary btn-lg btn-block">Entrar</button>
+            <button type="button" class="link-button" data-view-link="forgot">Esqueci minha senha</button>
+            <div class="demo-accounts">
+                <span>Contas de demonstração (senha 123456)</span>
+                <div class="pill-group">
+                    <button type="button" class="pill" data-demo="comprador@email.com">Comprador</button>
+                    <button type="button" class="pill" data-demo="admin@email.com">Vendedor</button>
+                    <button type="button" class="pill" data-demo="admin@nls.com">Admin</button>
+                </div>
+            </div>
+        </form>
+
+        <form class="auth-form" id="registerForm" data-view="register" novalidate>
+            <div class="auth-head">
+                <h2>Crie sua conta grátis</h2>
+                <p>Leva menos de um minuto. Você pode comprar e vender com a mesma conta.</p>
+            </div>
+            <div class="field">
+                <label for="registerName">Nome completo</label>
+                <input id="registerName" type="text" autocomplete="name" placeholder="Como você se chama?" required>
+            </div>
+            <div class="field">
+                <label for="registerEmail">E-mail</label>
+                <input id="registerEmail" type="email" autocomplete="email" placeholder="seu@email.com" required>
+            </div>
+            <div class="field">
+                <label for="registerPassword">Senha</label>
+                <div class="password-field">
+                    <input id="registerPassword" type="password" autocomplete="new-password" placeholder="Crie uma senha forte" required>
+                    <button type="button" class="toggle-password" data-toggle="registerPassword" aria-label="Mostrar senha"><i class="fa-regular fa-eye"></i></button>
+                </div>
+                <ul class="password-rules" id="passwordRules">
+                    <li data-rule="length">8 caracteres ou mais</li>
+                    <li data-rule="upper">Uma letra maiúscula</li>
+                    <li data-rule="number">Um número</li>
+                    <li data-rule="special">Um caractere especial</li>
+                </ul>
+            </div>
+            <div class="field">
+                <label for="registerConfirm">Confirmar senha</label>
+                <input id="registerConfirm" type="password" autocomplete="new-password" placeholder="Repita a senha" required>
+            </div>
+            <label class="check-line">
+                <input id="registerTerms" type="checkbox">
+                <span>Li e aceito os <a href="ajuda.html#termos" target="_blank">termos de uso</a></span>
+            </label>
+            <p class="form-error" id="registerError" role="alert"></p>
+            <button type="submit" class="btn btn-primary btn-lg btn-block">Criar conta</button>
+        </form>
+
+        <form class="auth-form" id="forgotForm" data-view="forgot" novalidate>
+            <div class="auth-head">
+                <h2>Recuperar senha</h2>
+                <p>Informe seu e-mail e enviaremos um link para criar uma nova senha (simulado).</p>
+            </div>
+            <div class="field">
+                <label for="forgotEmail">E-mail</label>
+                <input id="forgotEmail" type="email" autocomplete="email" placeholder="seu@email.com" required>
+            </div>
+            <p class="form-error" id="forgotError" role="alert"></p>
+            <button type="submit" class="btn btn-primary btn-lg btn-block">Enviar link</button>
+            <button type="button" class="link-button" data-view-link="login"><i class="fa-solid fa-arrow-left"></i> Voltar para o login</button>
+        </form>
+    </section>
+</main>
+
+<script src="api.js"></script>
+<script src="bg.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

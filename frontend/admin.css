@@ -1,0 +1,199 @@
+/* Overview */
+
+.overview-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit, minmax(140px, 1fr));
+gap:12px;
+}
+
+.overview-card{
+display:flex;
+flex-direction:column;
+gap:6px;
+padding:16px;
+border-radius:18px;
+background:var(--panel-inner);
+border:1px solid var(--panel-border);
+}
+
+.overview-card i{
+width:38px;
+height:38px;
+border-radius:11px;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+background:var(--blue-soft);
+color:var(--accent-blue);
+}
+
+.overview-card.gold i{
+background:var(--accent-soft);
+color:var(--accent);
+}
+
+.overview-card.danger i{
+background:var(--danger-soft);
+color:var(--danger);
+}
+
+.overview-card strong{
+font-size:20px;
+}
+
+.overview-card span{
+font-size:13px;
+color:var(--muted);
+}
+
+/* Disputes */
+
+.dispute-list{
+display:flex;
+flex-direction:column;
+gap:16px;
+}
+
+.dispute-card{
+display:grid;
+grid-template-columns:minmax(0, 1.2fr) minmax(0, 1fr);
+gap:20px;
+padding:20px;
+border-radius:20px;
+background:var(--panel-inner);
+border:1px solid rgba(255,111,143,0.3);
+}
+
+.dispute-head{
+display:flex;
+gap:14px;
+align-items:flex-start;
+margin-bottom:14px;
+}
+
+.dispute-head img{
+width:84px;
+height:62px;
+border-radius:12px;
+object-fit:cover;
+border:1px solid var(--panel-border);
+}
+
+.dispute-head h3{
+font-size:17px;
+line-height:1.3;
+margin-bottom:6px;
+}
+
+.dispute-parties{
+display:flex;
+flex-wrap:wrap;
+gap:6px 16px;
+font-size:13px;
+color:var(--muted);
+}
+
+.dispute-parties strong{
+color:var(--text);
+}
+
+.dispute-reason{
+padding:14px;
+border-radius:14px;
+background:var(--danger-soft);
+border:1px solid rgba(255,111,143,0.28);
+font-size:14px;
+line-height:1.55;
+margin-bottom:14px;
+}
+
+.dispute-reason span{
+display:block;
+font-size:11px;
+font-weight:700;
+text-transform:uppercase;
+letter-spacing:0.06em;
+color:var(--danger);
+margin-bottom:4px;
+}
+
+.dispute-actions{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+}
+
+.dispute-chat{
+display:flex;
+flex-direction:column;
+gap:8px;
+}
+
+.dispute-chat h4{
+font-size:13px;
+color:var(--muted);
+font-weight:600;
+}
+
+.chat-line{
+padding:10px 12px;
+border-radius:12px;
+background:rgba(255,255,255,0.03);
+border:1px solid var(--panel-border);
+font-size:13px;
+line-height:1.5;
+}
+
+.chat-line small{
+display:block;
+color:var(--subtle);
+font-size:11px;
+margin-bottom:2px;
+}
+
+.resolved-list{
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+.resolved-row{
+display:grid;
+grid-template-columns:minmax(0, 1fr) auto;
+gap:14px;
+align-items:center;
+padding:14px 16px;
+border-radius:16px;
+background:var(--panel-inner);
+border:1px solid var(--panel-border);
+font-size:14px;
+}
+
+.resolved-row p{
+color:var(--muted);
+font-size:13px;
+margin-top:4px;
+}
+
+.restricted{
+max-width:560px;
+margin:40px auto;
+}
+
+/* Light Theme */
+
+body.theme-light .chat-line{
+background:rgba(255,255,255,0.6);
+}
+
+/* Responsive */
+
+@media (max-width: 860px){
+.dispute-card{
+grid-template-columns:1fr;
+}
+
+.resolved-row{
+grid-template-columns:1fr;
+}
+}
