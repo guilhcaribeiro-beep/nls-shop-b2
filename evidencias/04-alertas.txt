@@ -1,0 +1,2 @@
+{"time":"2026-11-28T02:31:10.019Z","status":"firing","title":"[FIRING:1] NLS Shop indisponível (NLS shop:3847 nls-shop)"}
+{"time":"2026-11-28T02:31:40.018Z","status":"resolved","title":"[RESOLVED] NLS Shop indisponível (NLS shop:3847 nls-shop)"}

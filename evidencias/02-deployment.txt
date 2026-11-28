@@ -1,0 +1,21 @@
+$ kubectl --context kind-nls-b2 -n nls-b2 get deploy -o wide
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES                   SELECTOR
+avisos       1/1     1            1           2m42s   avisos       nls-shop:b2              app=avisos
+grafana      1/1     1            1           2m42s   grafana      grafana/grafana:11.6.5   app=grafana
+prometheus   1/1     1            1           2m41s   prometheus   prom/prometheus:v3.5.0   app=prometheus
+shop         1/1     1            1           2m40s   shop         nls-shop:b2              app=shop
+
+$ kubectl --context kind-nls-b2 -n nls-b2 get svc,pvc
+NAME                 TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE
+service/avisos       ClusterIP   10.96.73.109   <none>        8080/TCP   2m50s
+service/grafana      ClusterIP   10.96.66.251   <none>        3000/TCP   2m48s
+service/prometheus   ClusterIP   10.96.81.144   <none>        9090/TCP   2m48s
+service/shop         ClusterIP   10.96.111.8    <none>        3847/TCP   2m47s
+
+NAME                                    STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/grafana-data      Bound    pvc-226ad6e8-6f8b-4df7-8c0c-e747103711c8   1Gi        RWO            standard       <unset>                 2m47s
+persistentvolumeclaim/prometheus-data   Bound    pvc-abb1ab40-8f6c-4efd-af61-ce18b542bf4e   1Gi        RWO            standard       <unset>                 2m46s
+persistentvolumeclaim/shop-data         Bound    pvc-e7ff08bb-4ecb-4833-8252-c2c6c0900dbf   1Gi        RWO            standard       <unset>                 2m45s
+
+$ kubectl --context kind-nls-b2 -n nls-b2 rollout status deploy/shop
+deployment "shop" successfully rolled out

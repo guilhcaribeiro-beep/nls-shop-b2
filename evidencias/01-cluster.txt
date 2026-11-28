@@ -1,0 +1,13 @@
+$ kubectl --context kind-nls-b2 config current-context
+kind-nls-b2
+
+$ kubectl --context kind-nls-b2 get nodes -o wide
+NAME                   STATUS   ROLES           AGE    VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION                      CONTAINER-RUNTIME
+nls-b2-control-plane   Ready    control-plane   8m3s   v1.33.1   172.19.0.2    <none>        Debian GNU/Linux 12 (bookworm)   6.18.33.2-microsoft-standard-WSL2   containerd://2.1.1
+
+$ kubectl --context kind-nls-b2 -n nls-b2 get pods -o wide
+NAME                          READY   STATUS    RESTARTS   AGE     IP            NODE                   NOMINATED NODE   READINESS GATES
+avisos-68db77f9b-82jqw        1/1     Running   0          2m39s   10.244.0.5    nls-b2-control-plane   <none>           <none>
+grafana-5487b4f85-2d6sz       1/1     Running   0          2m38s   10.244.0.9    nls-b2-control-plane   <none>           <none>
+prometheus-6f4f8745dc-zhrbh   1/1     Running   0          2m38s   10.244.0.11   nls-b2-control-plane   <none>           <none>
+shop-88f8b6564-2d9xm          1/1     Running   0          2m37s   10.244.0.10   nls-b2-control-plane   <none>           <none>

@@ -27,3 +27,17 @@ O Grafana avalia a disponibilidade a cada 10 segundos. Após 30 segundos de falh
 
 A aba **Actions → Validar entrega B2** provisiona um cluster temporário, roda os testes e publica a imagem Docker compactada e os prints em **Artifacts → entrega-nls-shop**. Para importar a imagem exportada, execute `docker load -i nls-shop-b2.tar.gz`. Os manifestos estão em `infra/`, a instrumentação em `backend/middleware/metrics.js` e a configuração Compose em `compose.yaml`.
 
+
+## Arquivos para o professor
+
+O [repositório público](https://github.com/guilhcaribeiro-beep/nls-shop-b2) reúne o código de provisionamento. A [versão de entrega](https://github.com/guilhcaribeiro-beep/nls-shop-b2/releases/tag/b2) inclui o ZIP com o projeto, a imagem Docker exportada e as evidências.
+
+| Evidência | O que conferir |
+| --- | --- |
+| [Cluster](evidencias/01-cluster.png) | Nó Ready e pods da aplicação |
+| [Deployment](evidencias/02-deployment.png) | Réplicas disponíveis, serviços e volumes persistentes |
+| [Dashboard no Kubernetes](evidencias/03-grafana.png) | Disponibilidade, tráfego HTTP, CPU e memória |
+| [Alertas recebidos](evidencias/04-alertas.txt) | Eventos de indisponibilidade e recuperação no receptor |
+| [Dashboard no Docker Compose](evidencias/05-grafana-compose.png) | Séries dos contêineres no Docker Desktop |
+
+A [execução de validação](https://github.com/guilhcaribeiro-beep/nls-shop-b2/actions/runs/46098284178) aprovou 51 testes do backend e 16 do frontend, provisionou o Kubernetes, capturou o dashboard e verificou o disparo e a recuperação do alerta por webhook.
