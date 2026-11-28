@@ -1,5 +1,7 @@
 # NLS Shop (NerdLoot Store)
 
+A entrega B2 reúne o [guia de implantação](ENTREGA.md) e as [evidências da execução](evidencias/).
+
 Marketplace de ativos digitais de jogos (contas, moedas, skins e serviços) com frontend do time + backend Node/Express + SQLite.
 
 ## Como rodar

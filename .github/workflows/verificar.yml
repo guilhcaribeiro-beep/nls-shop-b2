@@ -1,5 +1,8 @@
 name: Validar entrega B2
-on: [push, workflow_dispatch]
+on:
+  workflow_dispatch:
+  push:
+    paths-ignore: ['evidencias/**', '**.md']
 permissions:
   contents: read
 jobs:
@@ -25,6 +28,8 @@ jobs:
           kubectl -n nls-b2 port-forward svc/grafana 13000:3000 >/tmp/grafana.log 2>&1 &
           kubectl -n nls-b2 port-forward svc/shop 13847:3847 >/tmp/shop.log 2>&1 &
           node scripts/evidencias.cjs
+      - name: Confirmar disparo e recuperação do alerta por webhook
+        run: bash scripts/verificar-alerta.sh
       - name: Exportar imagem
         run: docker save nls-shop:b2 | gzip > nls-shop-b2.tar.gz
       - uses: actions/upload-artifact@v4
